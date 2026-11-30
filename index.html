@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -441,7 +442,7 @@
             'rename_bt': { 
                 system: 'PABRIK',
                 title: 'Rename Bukti Transfer', 
-                desc: 'Membaca teks isi PDF Bukti Transfer Pabrik. Mencari kode BPB dan mengubah nama file menjadi [Angka].pdf (Contoh: 150.pdf).' 
+                desc: 'Membaca teks isi PDF Bukti Transfer Pabrik. Mencari kode BPB dan mengubah nama file menjadi [Angka]..pdf (Contoh: 150..pdf).' 
             },
             'rename_voucher': { 
                 system: 'PABRIK',
@@ -461,7 +462,7 @@
             'rename_bt_depo': {
                 system: 'DEPO',
                 title: 'Rename Bukti Transfer Depo',
-                desc: 'Membaca kolom Remark (BPB No.) dari isi PDF bukti transfer Depo (dengan OCR otomatis jika hasil scan). Mengubah nama file menjadi nomor BPB saja seperti 150.pdf.'
+                desc: 'Membaca kolom Remark (BPB No.) dari isi PDF bukti transfer Depo (dengan OCR otomatis jika hasil scan). Mengubah nama file menjadi nomor BPB dengan dua titik seperti 150..pdf.'
             },
             'rename_voucher_depo': {
                 system: 'DEPO',
@@ -1352,7 +1353,7 @@
 
                     if (match) {
                         const angka = match[1];
-                        const { filename: newFilename, isDuplicate } = getUniquePdfName(`${angka}`, usedFilenames);
+                        const { filename: newFilename, isDuplicate } = getUniquePdfName(`${angka}.`, usedFilenames);
                         generatedResults.push({
                             originalName: file.name,
                             outputName: newFilename,
@@ -1455,7 +1456,7 @@
                     const bpbNum = parseBpbNumberDepo(text);
 
                     if (bpbNum) {
-                        const { filename: targetFileName, isDuplicate } = getUniquePdfName(`${bpbNum}`, usedNames);
+                        const { filename: targetFileName, isDuplicate } = getUniquePdfName(`${bpbNum}.`, usedNames);
                         generatedResults.push({
                             originalName: file.name,
                             outputName: targetFileName,
